@@ -1,0 +1,79 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Cadastro Clientes (F/C)</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Novo Cadastro</ion-card-title>
+      <ion-card-subtitle>Informe os dados</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-item>
+        <ion-label position="stacked">Nome</ion-label>
+        <ion-input [(ngModel)]="cadastro.nome"
+                   placeholder="Nome do cliente">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Tipo (F/C)</ion-label>
+        <ion-input [(ngModel)]="cadastro.tipo"
+                   placeholder="F (Físico) ou C (Jurídico)">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Endereço</ion-label>
+        <ion-input [(ngModel)]="cadastro.endereco"
+                   type="text"
+                   placeholder="Digite o endereço">
+        </ion-input>
+      </ion-item>
+
+      <ion-button expand="block" (click)="cadastrar()">
+        Cadastrar
+      </ion-button>
+
+      <ion-button expand="block" color="medium" (click)="limparFormulario()">
+        Limpar Campos
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Lista de Cadastros</ion-card-title>
+    </ion-card-header>
+
+    <ion-list *ngIf="listaCadastros.length > 0">
+
+      <ion-item *ngFor="let item of listaCadastros; let i = index">
+        <ion-label>
+          <h2>{{ i + 1 }}. {{ item.nome }}</h2>
+          <p>Tipo: {{ item.tipo }}</p>
+          <p>Endereço: {{ item.endereco }}</p>
+        </ion-label>
+
+        <ion-button fill="clear"
+                    color="danger"
+                    slot="end"
+                    (click)="excluir(i)">
+          Excluir
+        </ion-button>
+      </ion-item>
+
+    </ion-list>
+
+  </ion-card>
+
+</ion-content>

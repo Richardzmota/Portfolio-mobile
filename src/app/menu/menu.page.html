@@ -1,0 +1,31 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Meu Financeiro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title class="botao-centralizado">O que deseja fazer ?</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+        <ion-button  expand="block" (click)="cadastroCF()">Cadastrar (Cliente/Fornecedor)</ion-button>
+        <br>
+        <ion-button color="success" expand="block" (click)="contasR()">Contas a Receber</ion-button>
+        <br>
+        <ion-button color="warning" expand="block" (click)="contasP()">Contas a Pagar</ion-button>
+        <br>        
+        <ion-button class="botao-centralizado" fill="clear" color="danger"  (click)="sair()">Sair</ion-button>
+
+
+    </ion-card-content>
+  </ion-card>
+
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">menu</ion-title>
+    </ion-toolbar>
+  </ion-header>
+</ion-content>

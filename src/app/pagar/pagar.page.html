@@ -1,0 +1,76 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="warning">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Contas a Pagar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <!-- FORMULÁRIO -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Novo Lançamento</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-item>
+        <ion-label position="stacked">Fornecedor</ion-label>
+        <ion-input [(ngModel)]="pagar.fornecedor"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Vencimento</ion-label>
+        <ion-input type="date" [(ngModel)]="pagar.vencimento"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Pagamento</ion-label>
+        <ion-input type="date" [(ngModel)]="pagar.pagamento"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Valor</ion-label>
+        <ion-input type="number" [(ngModel)]="pagar.valor"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" (click)="cadastrar()">
+        Cadastrar
+      </ion-button>
+
+      <ion-button expand="block" color="medium" (click)="limparFormulario()">
+        Limpar
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+  <!-- LISTA -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Lista de Contas</ion-card-title>
+    </ion-card-header>
+
+    <ion-list *ngIf="listaPagamentos.length > 0">
+
+      <ion-item *ngFor="let item of listaPagamentos; let i = index">
+        <ion-label>
+          <h2>{{ i + 1 }}. {{ item.fornecedor }}</h2>
+          <p>Vencimento: {{ item.vencimento }}</p>
+          <p>Pagamento: {{ item.pagamento }}</p>
+          <p>Valor: R$ {{ item.valor }}</p>
+        </ion-label>
+
+        <ion-button fill="clear" color="danger" slot="end" (click)="excluir(i)">
+          Excluir
+        </ion-button>
+      </ion-item>
+
+    </ion-list>
+
+  </ion-card>
+
+</ion-content>

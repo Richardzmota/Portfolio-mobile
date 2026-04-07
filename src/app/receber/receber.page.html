@@ -1,0 +1,81 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="success">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/menu"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Contas a Receber</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Novo Lançamento</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+
+      <ion-item>
+        <ion-label position="stacked">Cliente</ion-label>
+        <ion-input [(ngModel)]="receber.cliente"
+                   placeholder="Nome do cliente">
+        </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Vencimento</ion-label>
+        <ion-input type="date" [(ngModel)]="receber.vencimento"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Pagamento</ion-label>
+        <ion-input type="date" [(ngModel)]="receber.pagamento"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Valor (R$)</ion-label>
+        <ion-input type="number"
+                   [(ngModel)]="receber.valor"
+                   placeholder="Digite o valor">
+        </ion-input>
+      </ion-item>
+
+      <ion-button expand="block" (click)="cadastrar()">
+        Cadastrar
+      </ion-button>
+
+      <ion-button expand="block" color="medium" (click)="limparFormulario()">
+        Limpar Campos
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card> 
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Lista de Recebimentos</ion-card-title>
+    </ion-card-header>
+
+    <ion-list *ngIf="listaRecebimentos.length > 0">
+
+      <ion-item *ngFor="let item of listaRecebimentos; let i = index">
+        <ion-label>
+          <h2>{{ i + 1 }}. {{ item.cliente }}</h2>
+          <p>Vencimento: {{ item.vencimento }}</p>
+          <p>Pagamento: {{ item.pagamento }}</p>
+          <p>Valor: R$ {{ item.valor }}</p>
+        </ion-label>
+
+        <ion-button fill="clear"
+                    color="danger"
+                    slot="end"
+                    (click)="excluir(i)">
+          Excluir
+        </ion-button>
+      </ion-item>
+
+    </ion-list>
+  </ion-card> 
+
+</ion-content>
